@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <stack>
 
 using namespace std;
 
@@ -23,25 +24,69 @@ enum Piece {
 #define knightWorth 3
 #define rookWorth 5
 #define queenWorth 9
-#define kingWorth 10000000
 
+struct Piece{
+    int row;
+    int col;
+    int type;
+};
 
 class Board{
 private:
     vector<vector<int>> board;
-    int whitesTurn = true;
-    int whiteCastled = false;
-    int blackCastled = false;
+    
+    bool whitesTurn = true;
+    bool whiteCanCastle = true;
+    bool blackCanCastle = true;
+    stack<string> moveList;
+    vector<Piece> whitePieceList;
+    vector<Piece> blackPieceList;
+
+
+    vector<string> possibleMoves(){
+        if (whitesTurn){
+            for (int i = 0; i < whitePieceList; i++){
+                switch(whitePieceList[i].type){
+                    case whitePawn:
+                    case whiteBishop:
+                    case whiteKnight:
+                    case whiteRook:
+                    case whiteQueen:
+                    case whiteKing:
+                }
+            }
+        }    
+        else {
+
+        }
+    }
+
+    
 
 
 public:
     void initializeBoard(){
-        int whitesTurn = true;
-        int whiteCastled = false;
-        int blackCastled = false;
+        bool whitesTurn = true;
+        bool whiteCanCastle = true;
+        bool blackCanCastle = true;
+        
+        while (!moveList.empty()){
+            moveList.pop();
+        }
+
+        whitePieceList = {
+            {6, 0, whitePawn}, {6, 1, whitePawn}, {6, 2, whitePawn}, {6, 3, whitePawn}, {6, 4, whitePawn}, {6, 5, whitePawn}, {6, 1, whitePawn}, {6, 7, whitePawn},
+            {7, 0, whiteRook}, {7, 1, whiteKnight}, {7, 2, whiteBishop}, {7, 3, whiteQueen}, {7, 4, whiteKing}, {7, 5, whiteBishop}, {7, 6, whiteKnight}, {7, 7, whiteRook}
+        };
+        
+        blackPieceList = {
+            {1, 0, blackPawn}, {1, 1, blackPawn}, {1, 2, blackPawn}, {1, 3, blackPawn}, {1, 4, blackPawn}, {1, 5, blackPawn}, {1, 1, blackPawn}, {1, 7, blackPawn},
+            {0, 0, blackRook}, {0, 1, blackKnight}, {0, 2, blackBishop}, {0, 3, blackQueen}, {0, 4, blackKing}, {0, 5, blackBishop}, {0, 6, blackKnight}, {0, 7, blackRook}
+        };
+
         board = {
             {blackRook, blackKnight, blackBishop, blackQueen, blackKing, blackBishop, blackKnight, blackRook},
-            {blackPawn, blackPawn, blackPawn, blackQueen, blackPawn, blackPawn, blackPawn, blackPawn},
+            {blackPawn, blackPawn, blackPawn, blackPawn, blackPawn, blackPawn, blackPawn, blackPawn},
             {none, none, none, none, none, none, none, none}, 
             {none, none, none, none, none, none, none, none}, 
             {none, none, none, none, none, none, none, none}, 
